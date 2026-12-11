@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use AskDafa or its public test set, please cite it as below."
+title: "AskDafa: a small open model and law search for Nepali tax questions"
+type: software
+authors:
+  - family-names: "Koirala"
+    given-names: "Suman"
+    affiliation: "AskDafa"
+    email: "probablysuman@gmail.com"
+    website: "https://askdafa.com"
+license: Apache-2.0
+repository-code: "https://github.com/koiralasumann/askdafa"
+url: "https://askdafa.com"
+version: "0.1.0"
+date-released: "2026-12-11"
+keywords:
+  - Nepal
+  - tax law
+  - retrieval-augmented generation
+  - benchmark
+  - Qwen3

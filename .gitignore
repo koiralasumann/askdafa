@@ -1,0 +1,24 @@
+# Secrets: never commit keys or tokens
+.env
+.env.*
+*.key
+
+# The law library comes from Hugging Face (scripts/fetch_library.sh)
+data/clean-corrected/
+data/clean-en-2083/
+data/library/
+
+# Built locally
+data/rag/index.json
+data/rag/rewrites.json
+models/
+
+# Logs
+logs/
+ollama.log
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+._*

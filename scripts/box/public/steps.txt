@@ -1,0 +1,7 @@
+# The 100 public questions (50 lookup, 50 apply), FY 2083/84 law. All runs have thinking on.
+#   bash scripts/box/exam_box.sh scripts/box/public/steps.txt        (on a GPU machine, from the project folder)
+# name          | exam                              | model        | switches
+pub-alone       | data/eval/exam-public-v1.jsonl    | qwen3:8b     | --closed
+pub-search      | data/eval/exam-public-v1.jsonl    | qwen3:8b     |
+# The trained add-on is not part of this repository. If you have it in Ollama as askdafa (see its model card), add:
+# pub-search    | data/eval/exam-public-v1.jsonl    | askdafa      |
