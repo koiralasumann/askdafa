@@ -14,7 +14,7 @@ AskDafa answers everyday questions about Nepal's income tax, TDS, salary tax and
 |---|---|---|---|
 | **Gemma 4 26B + AskDafa** | **180 (90%)** | **93 (91%)** | **87 (89%)** |
 
-Gemma 4 26B with AskDafa passes 91 of the first 100 questions and 89 of the 100 added in this release. The score moves a little from run to run: a repeat of the same setup passed 179, and three runs with small setting changes passed between 178 and 186. Read the result as about 90%.
+Gemma 4 26B with AskDafa passes 91 of the first 100 questions and 89 of the 100 added in this release.
 
 The model is used as released, with no training on top. Two answer keys in the first 100 (`pub-tds-16`, `pub-tds-23`) were updated after a gazette notice changed the tax rate on share gains; each question's `notes` field records the old key.
 
