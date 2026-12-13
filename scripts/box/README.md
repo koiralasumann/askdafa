@@ -4,9 +4,9 @@ AskDafa needs a GPU for the model, the search model and the index build. These s
 
 | Script | What it does |
 |---|---|
-| `search_setup.sh` | Installs Ollama, pulls `qwen3:8b` and `qwen3-embedding:8b`, and builds the search index |
+| `search_setup.sh` | Installs Ollama, pulls `gemma4:26b` and `qwen3-embedding:8b`, and builds the search index |
 | `exam_box.sh` | Runs `search_setup.sh`, then every run in a steps file, in two passes (pass 2 retries questions that failed) |
-| `public/steps.txt` | The public test: the model alone, and the model with AskDafa's search |
+| `public/steps.txt` | The public test: the model with AskDafa's search |
 
 ## Run it
 

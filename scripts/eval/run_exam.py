@@ -205,7 +205,7 @@ def answer_with_steps(args, item, passages, retrieved):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--exam", default=str(ROOT / "data/eval/exam-public-v1.jsonl"))
-    p.add_argument("--model", default="qwen3:8b")
+    p.add_argument("--model", default="gemma4:26b")
     p.add_argument("--out", help="default: data/eval/runs/<exam>__<model>__closed.jsonl")
     p.add_argument("--limit", type=int, help="answer only the first N items")
     p.add_argument("--no-think", action="store_true", help="turn off Qwen3's thinking mode")
@@ -215,6 +215,8 @@ def main():
                    "set it to qwen3:8b when testing a fine-tuned model, so every model gets the same passages")
     p.add_argument("--prompt", help="open-book system prompt file (default: data/rag/ca_method_prompt.md, work-first); "
                    "use the prompt the model was trained with")
+    p.add_argument("--max-library", type=int, help="most of the k passages that may be library records (default 3)")
+    p.add_argument("--amend", action="store_true", help="show the Finance Act 2083 change next to each amended section")
     p.add_argument("--cards", action="store_true", help="add the best 2 rule cards after the passages")
     p.add_argument("--calc", action="store_true", help="let the model call the calculator")
     p.add_argument("--cite-retry", action="store_true", help="one rewrite if the answer cites law that does not exist")
@@ -223,7 +225,13 @@ def main():
     p.add_argument("--tds-forms", help="hand-labelled forms (JSONL of {id, form}) to use instead of the model's")
     p.add_argument("--workers", type=int, default=1, help="answer this many questions at once; the Ollama server "
                    "must allow as many (OLLAMA_NUM_PARALLEL). Default 1: one at a time, as before")
+    p.add_argument("--num-predict", type=int, help="most tokens per answer, thinking included (default 8192)")
+    p.add_argument("--temperature", type=float, help="sampling temperature (default 0.6); 0 picks the likeliest token")
     args = p.parse_args()
+    if args.temperature is not None:
+        OPTIONS["temperature"] = OPEN_OPTIONS["temperature"] = args.temperature
+    if args.num_predict:
+        OPTIONS["num_predict"] = OPEN_OPTIONS["num_predict"] = args.num_predict
     if (args.cards or args.cite_retry or args.check or args.tds_table or args.tds_forms) and not args.open_book:
         p.error("--cards, --cite-retry, --check, --tds-table and --tds-forms need --open-book")
     if args.tds_table and args.tds_forms:
@@ -267,8 +275,9 @@ def main():
         passages = None
         if args.open_book:
             rewritten = dafa_search.rewrite(item["question"], args.rewrite_model or args.model)
-            hits = dafa_search.search(item["question"], args.k, rewritten, **({"cards": True} if args.cards else {}))
-            passages = [dafa_search.passage(h) for h in hits]
+            hits = dafa_search.search(item["question"], args.k, rewritten, **({"cards": True} if args.cards else {}),
+                                      **({"max_library": args.max_library} if args.max_library else {}))
+            passages = [dafa_search.passage(h, **({"amend": True} if args.amend else {})) for h in hits]
             row["search_query"] = rewritten
             row["rewrite_model"] = args.rewrite_model or args.model
             row["retrieved"] = [{"key": h["key"], "score": h["score"],

@@ -223,7 +223,7 @@ def _query_vecs(query, rewritten):
     return [q for q in embed([QUERY_PREFIX + t for t in [query] + ([extra] if extra else [])]) if q], extra
 
 
-def search(query, k=5, rewritten=None, cards=False):
+def search(query, k=5, rewritten=None, cards=False, max_library=None):
     """Return the top k sections, each with the pieces that matched best.
 
     The question and the rewrite (from rewrite(), its labels removed and lines joined) are
@@ -254,7 +254,7 @@ def search(query, k=5, rewritten=None, cards=False):
         kind = idx["by_key"][key].get("kind")
         if kind == "rule_card":
             continue
-        if kind and n_lib >= MAX_LIBRARY or kind == "directive" and n_dir >= MAX_DIRECTIVE:
+        if kind and n_lib >= (max_library or MAX_LIBRARY) or kind == "directive" and n_dir >= MAX_DIRECTIVE:
             continue
         picked.append((key, hit))
         n_lib += bool(kind)
@@ -310,8 +310,21 @@ def excerpt(text, best, limit=SHOW_NE):
     return "\n[...]\n".join(sorted(keep, key=lambda c: order.get(c, 0))) + "\n[...]"
 
 
-def passage(hit):
-    """Text shown to the model for one section: current Nepali law first, then the English translation."""
+AMENDMENTS = ROOT / "data/rag/amendments-2083.json"  # built by scripts/rag/build_amendments.py
+_amend = None
+
+
+def amendment(key):
+    """The Finance Act 2083 text that amends this Act section, word for word, or None."""
+    global _amend
+    if _amend is None:
+        _amend = json.loads(AMENDMENTS.read_text(encoding="utf-8"))
+    return _amend.get(key)
+
+
+def passage(hit, amend=False):
+    """Text shown to the model for one section: current Nepali law first, then the English translation.
+    amend=True adds the Finance Act 2083 text that amends the section, if any (the Nepali text stops at 2082)."""
     if hit.get("kind") == "rule_card":  # shown whole: a short table that joins rules from several sections
         return f"### Rule card: {hit['heading_ne']} (a summary of the law it cites)\n{hit['text_ne'].strip()}"
     ne = excerpt(hit["text_ne"], hit.get("best_ne"))
@@ -323,6 +336,10 @@ def passage(hit):
     body = f"{head}\nCurrent law (Nepali, as amended by Finance Act 2082):\n{ne.strip()}"
     if en:
         body += f"\n\n{EN_LABEL}:\n{en}"
+    a = amendment(hit["key"]) if amend else None
+    if a:
+        body += (f"\n\nChanged from FY 2083/84 by Finance Act 2083, section {a['item']} (official text; for FY 2083/84 "
+                 f"and later it overrides the Nepali text above):\n{a['text']}")
     return body
 
 

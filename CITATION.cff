@@ -12,10 +12,11 @@ license: Apache-2.0
 repository-code: "https://github.com/koiralasumann/askdafa"
 url: "https://askdafa.com"
 version: "0.1.0"
-date-released: "2026-12-11"
+date-released: "2026-12-13"
 keywords:
   - Nepal
   - tax law
   - retrieval-augmented generation
   - benchmark
+  - Gemma 4
   - Qwen3

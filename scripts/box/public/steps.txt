@@ -1,7 +1,8 @@
-# The 100 public questions (50 lookup, 50 apply), FY 2083/84 law. All runs have thinking on.
+# The 200 public questions (102 lookup, 98 apply), FY 2083/84 law. All runs have thinking on.
 #   bash scripts/box/exam_box.sh scripts/box/public/steps.txt        (on a GPU machine, from the project folder)
-# name          | exam                              | model        | switches
-pub-alone       | data/eval/exam-public-v1.jsonl    | qwen3:8b     | --closed
-pub-search      | data/eval/exam-public-v1.jsonl    | qwen3:8b     |
-# The trained add-on is not part of this repository. If you have it in Ollama as askdafa (see its model card), add:
-# pub-search    | data/eval/exam-public-v1.jsonl    | askdafa      |
+# name          | exam                                  | model        | switches
+pub-search      | data/eval/exam-public-v1.jsonl        | gemma4:26b   | --rewrite-model gemma4:26b --k 10 --max-library 4 --amend --num-predict 16384
+pub-search      | data/eval/exam-public-v2-add.jsonl    | gemma4:26b   | --rewrite-model gemma4:26b --k 10 --max-library 4 --amend --num-predict 16384
+# The earlier small-model runs, on the first 100 questions (first: ollama pull qwen3:8b):
+# pub-alone     | data/eval/exam-public-v1.jsonl        | qwen3:8b     | --closed
+# pub-search    | data/eval/exam-public-v1.jsonl        | qwen3:8b     |
