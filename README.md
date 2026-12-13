@@ -10,11 +10,9 @@ AskDafa answers everyday questions about Nepal's income tax, TDS, salary tax and
 
 **Public test** ([data/eval/exam-public-v1.jsonl](data/eval/exam-public-v1.jsonl) and [data/eval/exam-public-v2-add.jsonl](data/eval/exam-public-v2-add.jsonl)): 200 questions on FY 2083/84 law. 102 are law lookups (find the section, rate, threshold or deadline) and 98 are simple apply cases (one rule, one simple case). Every answer key quotes the law, and a script checked each quote word for word. Answers were graded blind by AI reviewers following fixed written rules. An empty or cut-off answer counts as a fail.
 
-| Setup | Questions | Passed ↑ | Lookups ↑ | Apply ↑ |
-|---|---|---|---|---|
-| **Gemma 4 26B + AskDafa** | 200 | **180 (90%)** | **93 of 102** | **87 of 98** |
-| Qwen3-8B + AskDafa (earlier release) | first 100 | 63 | 39 of 50 | 24 of 50 |
-| Qwen3-8B alone | first 100 | 0 | 0 | 0 |
+| Setup | Passed (of 200) ↑ | Lookups (102) ↑ | Apply (98) ↑ |
+|---|---|---|---|
+| **Gemma 4 26B + AskDafa** | **180 (90%)** | **93 (91%)** | **87 (89%)** |
 
 Gemma 4 26B with AskDafa passes 91 of the first 100 questions and 89 of the 100 added in this release. The score moves a little from run to run: a repeat of the same setup passed 179, and three runs with small setting changes passed between 178 and 186. Read the result as about 90%.
 

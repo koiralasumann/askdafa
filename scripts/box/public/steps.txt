@@ -3,6 +3,3 @@
 # name          | exam                                  | model        | switches
 pub-search      | data/eval/exam-public-v1.jsonl        | gemma4:26b   | --rewrite-model gemma4:26b --k 10 --max-library 4 --amend --num-predict 16384
 pub-search      | data/eval/exam-public-v2-add.jsonl    | gemma4:26b   | --rewrite-model gemma4:26b --k 10 --max-library 4 --amend --num-predict 16384
-# The earlier small-model runs, on the first 100 questions (first: ollama pull qwen3:8b):
-# pub-alone     | data/eval/exam-public-v1.jsonl        | qwen3:8b     | --closed
-# pub-search    | data/eval/exam-public-v1.jsonl        | qwen3:8b     |
