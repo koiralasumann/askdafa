@@ -76,3 +76,7 @@ Code: Apache 2.0 ([LICENSE](LICENSE)). Public questions and grading rules (`data
 ## Cite
 
 See [CITATION.cff](CITATION.cff).
+
+## Author
+
+Built by [Suman Koirala](https://www.howsuman.com/about/).
